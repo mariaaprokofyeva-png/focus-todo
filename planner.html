@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Focus — планирование ежедневных задач.">
+
+    <meta name="theme-color" content="#f7f6fb">
+
+    <title>Focus — Мои задачи</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Декоративный фон -->
+    <div class="background" aria-hidden="true">
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+    </div>
+
+    <div class="planner-page">
+
+        <!-- Шапка сайта -->
+        <header class="header">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">◈</span>
+                FOCUS
+            </a>
+
+            <span class="date" id="current-date"></span>
+
+        </header>
+
+        <!-- Основной интерфейс -->
+        <main class="app">
+
+            <!-- Заголовок -->
+            <section class="intro">
+
+                <p class="subtitle">
+                    Личное пространство
+                </p>
+
+                <h1>Мои задачи.</h1>
+
+                <p class="description">
+                    Большие дела начинаются с маленьких шагов.
+                </p>
+
+            </section>
+
+            <!-- Календарная лента -->
+            <section class="calendar-section"
+                aria-label="Календарь">
+
+                <div class="calendar-header">
+
+                    <h2 id="calendar-month"></h2>
+
+                    <div class="calendar-navigation">
+
+                        <button
+                            type="button"
+                            id="prev-week"
+                            class="calendar-button"
+                            aria-label="Предыдущая неделя">
+
+                            <svg width="20" height="20"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                aria-hidden="true">
+
+                                <path d="M15 6L9 12L15 18"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"/>
+
+                            </svg>
+
+                        </button>
+
+                        <button
+                            type="button"
+                            id="next-week"
+                            class="calendar-button"
+                            aria-label="Следующая неделя">
+
+                            <svg width="20" height="20"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                aria-hidden="true">
+
+                                <path d="M9 6L15 12L9 18"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"/>
+
+                            </svg>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Дни недели создаются через JavaScript -->
+                <div class="calendar-days"
+                    id="calendar-days">
+                </div>
+
+                <div class="calendar-footer">
+
+                    <button
+                        type="button"
+                        class="today-button"
+                        id="today-button">
+
+                        К сегодняшнему дню
+
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- Информация о выбранном дне -->
+            <section class="day-header">
+
+                <h2 id="selected-date">Сегодня</h2>
+
+                <span id="task-count" aria-live="polite">
+                    Осталось задач: 0
+                </span>
+
+            </section>
+
+            <!-- Прогресс выполнения -->
+            <section class="progress-section"
+                aria-label="Прогресс выполнения задач">
+
+                <div class="progress-header">
+
+                    <div class="progress-info">
+
+                        <h2>Твой прогресс</h2>
+
+                        <span id="progress-text">
+                            0 из 0 выполнено
+                        </span>
+
+                    </div>
+
+                    <span class="progress-percent"
+                        id="progress-percent">
+                        0%
+                    </span>
+
+                </div>
+
+                <div class="progress-track"
+                    id="progress-track"
+                    role="progressbar"
+                    aria-label="Выполнение задач"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="0">
+
+                    <div class="progress-fill"
+                        id="progress-fill">
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Форма добавления задачи -->
+            <form class="task-form" id="task-form">
+
+                <input
+                    type="text"
+                    id="task-input"
+                    placeholder="Что нужно сделать?"
+                    aria-label="Название новой задачи"
+                    maxlength="200"
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit" class="add-button">
+
+                    <svg width="20" height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        aria-hidden="true">
+
+                        <path d="M12 5V19M5 12H19"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"/>
+
+                    </svg>
+
+                    <span>Добавить</span>
+
+                </button>
+
+            </form>
+
+            <!-- Фильтры задач -->
+            <nav class="filters"
+                aria-label="Фильтрация задач">
+
+                <button
+                    type="button"
+                    class="filter active"
+                    data-filter="all"
+                    aria-pressed="true">
+
+                    Все
+
+                </button>
+
+                <button
+                    type="button"
+                    class="filter"
+                    data-filter="active"
+                    aria-pressed="false">
+
+                    Активные
+
+                </button>
+
+                <button
+                    type="button"
+                    class="filter"
+                    data-filter="completed"
+                    aria-pressed="false">
+
+                    Выполненные
+
+                </button>
+
+            </nav>
+
+            <!-- Список задач -->
+            <section class="tasks-section"
+                aria-label="Список задач">
+
+                <ul class="task-list" id="task-list">
+                    <!-- Задачи создаются через JavaScript -->
+                </ul>
+
+                <!-- Состояние пустого списка -->
+                <div class="empty-state" id="empty-state">
+
+                    <div class="empty-icon">
+
+                        <svg width="48" height="48"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            aria-hidden="true">
+
+                            <rect
+                                x="3" y="5"
+                                width="18" height="16"
+                                rx="3"
+                                stroke="currentColor"
+                                stroke-width="1.3"/>
+
+                            <path
+                                d="M7 3V7M17 3V7M3 10H21"
+                                stroke="currentColor"
+                                stroke-width="1.3"
+                                stroke-linecap="round"/>
+
+                            <path
+                                d="M9 15L11 17L15 13"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"/>
+
+                        </svg>
+
+                    </div>
+
+                    <h2 id="empty-title">
+                        Пока нет задач
+                    </h2>
+
+                    <p id="empty-description">
+                        Запланируй что-нибудь на этот день.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- Сообщения приложения -->
+            <div class="notification"
+                id="notification"
+                role="status"
+                aria-live="polite"
+                hidden>
+            </div>
+
+        </main>
+
+        <!-- Подвал сайта -->
+        <footer class="footer">
+            ONE STEP AT A TIME / FOCUS
+        </footer>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,613 @@
+
+/* 1. Основные настройки */
+
+:root {
+    --background: #f7f6fb;
+    --primary: #7654d4;
+    --primary-light: #a28af2;
+    --text: #242133;
+    --text-secondary: #777184;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* 2. Декоративный фон */
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    animation: glow-movement 12s ease-in-out infinite alternate;
+}
+
+.glow-one {
+    width: 550px;
+    height: 550px;
+    background: #d9c8ff;
+    top: -150px;
+    right: -100px;
+    opacity: 0.65;
+}
+
+.glow-two {
+    width: 450px;
+    height: 450px;
+    background: #c9d6ff;
+    bottom: -180px;
+    left: -150px;
+    opacity: 0.5;
+    animation-delay: -4s;
+}
+
+.glow-three {
+    width: 400px;
+    height: 400px;
+    background: #e8d5fa;
+    top: 40%;
+    right: 15%;
+    opacity: 0.5;
+    animation-delay: -8s;
+}
+
+
+/* 3. Общая композиция */
+
+.welcome-page {
+    max-width: 1440px;
+    min-height: 100vh;
+    min-height: 100svh;
+    margin: 0 auto;
+    padding: 40px 7%;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* 4. Шапка и логотип */
+
+.header {
+    display: flex;
+    align-items: center;
+    animation: fade-up 0.7s ease both;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--primary);
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 6px;
+}
+
+.logo-icon {
+    font-size: 29px;
+    letter-spacing: 0;
+}
+
+
+/* 5. Основной экран */
+
+.hero {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    gap: 70px;
+    padding: 70px 0;
+}
+
+.hero-content {
+    position: relative;
+}
+
+.eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: var(--primary);
+    margin-bottom: 24px;
+    animation: fade-up 0.8s 0.15s ease both;
+}
+
+.hero-title {
+    font-size: clamp(42px, 5vw, 76px);
+    line-height: 1.08;
+    letter-spacing: -0.055em;
+    font-weight: 750;
+    margin-bottom: 28px;
+    animation: fade-up 0.8s 0.3s ease both;
+}
+
+.hero-title span {
+    display: block;
+    color: var(--primary);
+}
+
+.hero-description {
+    max-width: 440px;
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    margin-bottom: 36px;
+    animation: fade-up 0.8s 0.45s ease both;
+}
+
+
+/* 6. Кнопка */
+
+.start-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+
+    padding: 19px 28px;
+    border-radius: 14px;
+
+    background: var(--primary);
+    color: var(--white);
+
+    font-size: 15px;
+    font-weight: 600;
+
+    box-shadow: 0 8px 24px rgba(118, 84, 212, 0.25);
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+
+    animation: fade-up 0.8s 0.6s ease both;
+}
+
+.start-button:hover {
+    background: #6844c5;
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(118, 84, 212, 0.35);
+}
+
+.start-button:active {
+    transform: translateY(0);
+}
+
+.start-button svg {
+    transition: transform 0.3s ease;
+}
+
+.start-button:hover svg {
+    transform: translateX(5px);
+}
+
+.start-button:focus-visible,
+.logo:focus-visible {
+    outline: 3px solid var(--primary-light);
+    outline-offset: 6px;
+}
+
+
+/* 7. Карточка планировщика */
+
+.hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: card-appear 1.2s 0.4s ease both;
+}
+
+.preview-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 32px;
+
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    border-radius: 30px;
+
+    box-shadow:
+        0 30px 80px rgba(94, 65, 160, 0.16),
+        0 5px 15px rgba(94, 65, 160, 0.06);
+
+    transform: rotate(-5deg);
+    animation: floating 6s ease-in-out infinite;
+}
+
+.preview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.preview-logo {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.preview-date {
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.preview-title {
+    font-size: 28px;
+    letter-spacing: -1px;
+    margin-bottom: 24px;
+}
+
+
+/* 8. Календарная лента */
+
+.preview-calendar {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 26px;
+}
+
+.preview-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    min-height: 80px;
+    border-radius: 20px;
+    background: #f1eef7;
+}
+
+.preview-day span {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.preview-day strong {
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.preview-day.selected {
+    background: linear-gradient(
+        145deg,
+        #a28af2,
+        #7045d3
+    );
+
+    color: white;
+    box-shadow: 0 8px 18px rgba(118, 84, 212, 0.25);
+}
+
+.preview-day.selected span {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+
+/* 9. Индикатор прогресса */
+
+.preview-progress {
+    padding: 18px;
+    border-radius: 16px;
+    background: #f0eafa;
+    margin-bottom: 24px;
+}
+
+.preview-progress-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary);
+
+    margin-bottom: 12px;
+}
+
+.preview-progress-track {
+    height: 7px;
+    border-radius: 10px;
+    background: #ded3f4;
+    overflow: hidden;
+}
+
+.preview-progress-fill {
+    height: 100%;
+    width: 33.333%;
+
+    background: linear-gradient(
+        90deg,
+        #a28af2,
+        #7654d4
+    );
+
+    border-radius: 10px;
+    animation: progress-grow 1.5s 1s ease both;
+}
+
+
+/* 10. Демонстрационные задачи */
+
+.preview-tasks {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.preview-task {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 15px 13px;
+
+    background: var(--white);
+    border: 1px solid #eeebf3;
+    border-radius: 12px;
+
+    font-size: 13px;
+    color: #514961;
+}
+
+.preview-checkbox {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1.5px solid #a28af2;
+    border-radius: 6px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.preview-task.completed .preview-checkbox {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+
+.preview-task.completed .preview-task-text {
+    text-decoration: line-through;
+    color: #9c94ad;
+}
+
+
+/* 11. Подвал */
+
+.footer {
+    color: #9c94ad;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 500;
+    animation: fade-up 0.8s 0.8s ease both;
+}
+
+
+/* 12. Анимации */
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        translate: 0 25px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@keyframes card-appear {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-14px) rotate(-3deg);
+    }
+}
+
+@keyframes glow-movement {
+    from {
+        transform: translate(0, 0) scale(1);
+    }
+
+    to {
+        transform: translate(60px, -40px) scale(1.15);
+    }
+}
+
+@keyframes progress-grow {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 33.333%;
+    }
+}
+
+
+/* 13. Переход между страницами */
+
+body.page-leaving .welcome-page {
+    animation: page-out 0.4s ease forwards;
+    pointer-events: none;
+}
+
+@keyframes page-out {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+}
+
+
+/* 14. Адаптивность */
+
+@media (max-width: 1100px) {
+
+    .hero {
+        gap: 40px;
+    }
+
+    .welcome-page {
+        padding: 32px 5%;
+    }
+
+    .preview-card {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 800px) {
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 60px;
+        padding: 60px 0;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-title {
+        font-size: clamp(40px, 8vw, 65px);
+    }
+
+    .preview-card {
+        max-width: 380px;
+    }
+
+    .footer {
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .welcome-page {
+        padding: 24px 20px;
+    }
+
+    .hero {
+        padding: 45px 0;
+        gap: 45px;
+    }
+
+    .hero-title {
+        font-size: clamp(32px, 9.5vw, 44px);
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+
+    .eyebrow {
+        font-size: 10px;
+    }
+
+    .start-button {
+        padding: 17px 24px;
+        font-size: 14px;
+    }
+
+    .preview-card {
+        padding: 20px;
+        border-radius: 24px;
+    }
+
+    .preview-calendar {
+        gap: 6px;
+    }
+
+    .preview-day {
+        min-height: 65px;
+        border-radius: 14px;
+    }
+
+    .preview-day strong {
+        font-size: 18px;
+    }
+
+    .preview-task {
+        font-size: 11px;
+        padding: 12px 10px;
+    }
+}
+
+
+/* 15. Доступность */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

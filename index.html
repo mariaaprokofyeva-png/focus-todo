@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Focus — удобный ежедневный планировщик задач.">
+
+    <meta name="theme-color" content="#f7f6fb">
+
+    <title>Focus — ежедневный планировщик</title>
+
+    <link rel="stylesheet" href="css/welcome.css">
+    <script src="js/welcome.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Декоративный фон -->
+    <div class="background" aria-hidden="true">
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+        <div class="glow glow-three"></div>
+    </div>
+
+    <div class="welcome-page">
+
+        <!-- Шапка сайта -->
+        <header class="header">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">◈</span>
+                FOCUS
+            </a>
+        </header>
+
+        <!-- Основной экран -->
+        <main class="hero">
+
+            <!-- Текстовая часть -->
+            <div class="hero-content">
+
+                <p class="eyebrow">
+                    Все задачи под рукой
+                </p>
+
+                <h1 class="hero-title">
+                    Меньше хаоса.
+                    <span>Больше фокуса.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Планируй свой день, управляй задачами
+                    и двигайся к целям в собственном ритме.
+                </p>
+
+                <a href="planner.html"
+                    class="start-button"
+                    id="start-button">
+
+                    Начать планировать
+
+                    <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        aria-hidden="true">
+
+                        <path
+                            d="M5 12H19M12 5L19 12L12 19"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+
+                    </svg>
+
+                </a>
+
+            </div>
+
+            <!-- Визуальное превью планировщика -->
+            <div class="hero-visual" aria-hidden="true">
+
+                <div class="preview-card">
+
+                    <div class="preview-header">
+                        <span class="preview-logo">◈ FOCUS</span>
+                        <span class="preview-date">15 декабря</span>
+                    </div>
+
+                    <h2 class="preview-title">Мои задачи.</h2>
+
+                    <!-- Превью календаря -->
+                    <div class="preview-calendar">
+
+                        <div class="preview-day">
+                            <span>Пн</span>
+                            <strong>14</strong>
+                        </div>
+
+                        <div class="preview-day selected">
+                            <span>Вт</span>
+                            <strong>15</strong>
+                        </div>
+
+                        <div class="preview-day">
+                            <span>Ср</span>
+                            <strong>16</strong>
+                        </div>
+
+                        <div class="preview-day">
+                            <span>Чт</span>
+                            <strong>17</strong>
+                        </div>
+
+                        <div class="preview-day">
+                            <span>Пт</span>
+                            <strong>18</strong>
+                        </div>
+
+                    </div>
+
+                    <!-- Превью прогресса -->
+                    <div class="preview-progress">
+
+                        <div class="preview-progress-header">
+                            <span>Твой прогресс</span>
+                            <span>1 из 3</span>
+                        </div>
+
+                        <div class="preview-progress-track">
+                            <div class="preview-progress-fill"></div>
+                        </div>
+
+                    </div>
+
+                    <!-- Превью списка задач -->
+                    <div class="preview-tasks">
+
+                        <div class="preview-task completed">
+                            <span class="preview-checkbox">✓</span>
+                            <span class="preview-task-text">
+                                Подготовить проект
+                            </span>
+                        </div>
+
+                        <div class="preview-task">
+                            <span class="preview-checkbox"></span>
+                            <span class="preview-task-text">
+                                Запланировать неделю
+                            </span>
+                        </div>
+
+                        <div class="preview-task">
+                            <span class="preview-checkbox"></span>
+                            <span class="preview-task-text">
+                                Время для себя
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+        <!-- Подвал сайта -->
+        <footer class="footer">
+            ONE STEP AT A TIME / FOCUS
+        </footer>
+
+    </div>
+
+</body>
+</html>
